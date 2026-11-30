@@ -1,0 +1,543 @@
+
+/* =========================
+   1. 整體網頁設定
+   ========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #050b20, #102451, #07132f);
+    background-attachment: fixed;
+    color: #e5edff;
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    line-height: 1.8;
+}
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 25px;
+}
+
+h1 {
+    font-size: 42px;
+    color: white;
+}
+
+h2 {
+    font-size: 28px;
+    color: #c4d8ff;
+}
+
+h3 {
+    color: #a8c4ff;
+}
+
+a {
+    color: #9dbdff;
+    text-decoration: none;
+}
+
+strong {
+    color: #9ebfff;
+}
+
+
+/* =========================
+   2. 頁首與導覽列
+   ========================= */
+
+header {
+    background-color: #080f29;
+    padding: 20px 6%;
+    border-bottom: 1px solid #314b83;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #b4ccff;
+}
+
+nav a {
+    display: inline-block;
+    margin: 8px 12px;
+    color: #d6e4ff;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: white;
+    text-shadow: 0 0 12px #6595ff;
+}
+
+
+/* =========================
+   3. 首頁個人名片
+   ========================= */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.avatar {
+    width: 155px;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #96b8ff;
+    box-shadow: 0 0 30px #4169e1;
+    transition: 0.4s;
+}
+
+.avatar:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 45px #6595ff;
+}
+
+.hero h1 {
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #bacdf5;
+}
+
+.eyebrow {
+    color: #86aaff;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   4. 一般內容區塊
+   ========================= */
+
+.panel {
+    background-color: #14254b;
+    border: 1px solid #314d88;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 35px 0;
+    box-shadow: 0 8px 25px #00000030;
+}
+
+.panel h2 {
+    margin-top: 5px;
+}
+
+/* SJ 團體照維持橫式 */
+
+.group-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    transition: 0.4s;
+}
+
+.group-photo:hover {
+    box-shadow: 0 0 25px #4169e1;
+}
+
+
+/* =========================
+   5. 按鈕外觀與互動
+   ========================= */
+
+.button {
+    display: inline-block;
+    background: linear-gradient(135deg, #315acb, #21449e);
+    color: white;
+    padding: 10px 22px;
+    margin: 8px 4px;
+    border: 1px solid #658cff;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #527aff;
+    box-shadow: 0 0 18px #527aff;
+    transform: translateY(-3px);
+    color: white;
+}
+
+.button:active {
+    transform: scale(0.95);
+}
+
+
+/* =========================
+   6. 成員介紹九宮格
+   ========================= */
+
+#members {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.member-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+/* 統一成員卡片尺寸 */
+
+.member-grid article {
+    background-color: #14254b;
+    border: 2px solid #314d88;
+    border-radius: 18px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.4s;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 滑鼠移到卡片時 */
+
+.member-grid article:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #4169e1;
+    border-color: #86aaff;
+}
+
+/* 所有成員照片統一為 2:3 直式長方形 */
+
+.member-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+/* 照片放大動畫 */
+
+.member-grid img:hover {
+    transform: scale(1.03);
+}
+
+.member-grid h3 {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 0;
+}
+
+.english-name {
+    color: #92b4ff;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-top: 0;
+}
+
+/* 讓所有卡片的按鈕對齊底部 */
+
+.member-grid .button {
+    margin-top: auto;
+}
+
+
+/* =========================
+   7. 銀赫專屬發光卡片
+   ========================= */
+
+.member-grid .favorite {
+    border-color: #8bb2ff;
+    animation: glow 3s infinite;
+}
+
+@keyframes glow {
+
+    0% {
+        box-shadow: 0 0 8px #4169e1;
+    }
+
+    50% {
+        box-shadow: 0 0 30px #6595ff;
+    }
+
+    100% {
+        box-shadow: 0 0 8px #4169e1;
+    }
+
+}
+
+
+/* =========================
+   8. 成員介紹彈出視窗
+   ========================= */
+
+/* 平常隱藏完整成員介紹 */
+
+.detail {
+    display: none;
+}
+
+/* 點擊成員連結時顯示 */
+
+.detail:target {
+    display: block;
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 85%;
+    max-width: 650px;
+    max-height: 85vh;
+
+    overflow-y: auto;
+
+    padding: 30px;
+    background-color: #101e40;
+
+    border: 2px solid #719aff;
+    border-radius: 22px;
+
+    box-shadow: 0 0 0 100vmax #000000bb,
+                0 0 40px #4169e1;
+
+    z-index: 100;
+
+    animation: popup 0.3s;
+}
+
+/* 彈出視窗照片也是 2:3 直式長方形 */
+
+.detail img {
+    display: block;
+
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 15px;
+    margin: auto;
+}
+
+.detail h2 {
+    text-align: center;
+}
+
+.detail h3 {
+    text-align: center;
+    font-size: 18px;
+}
+
+.detail p {
+    text-align: left;
+}
+
+/* 彈出視窗動畫 */
+
+@keyframes popup {
+
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+
+}
+
+
+/* =========================
+   9. 站長私心推薦專區
+   ========================= */
+
+.bias {
+    text-align: center;
+    border: 2px solid #729aff;
+    background: linear-gradient(135deg, #162c60, #102044);
+}
+
+/* 李赫宰專屬帥照 */
+
+.bias img {
+    display: block;
+
+    width: 280px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+
+    object-fit: cover;
+    object-position: center;
+
+    margin: auto;
+    border-radius: 15px;
+
+    animation: glow 3s infinite;
+    transition: 0.4s;
+}
+
+.bias img:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   10. 推薦歌曲表格
+   ========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    text-align: center;
+}
+
+th {
+    background-color: #284b9c;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #3a5489;
+}
+
+tr:nth-child(even) {
+    background-color: #1b3059;
+}
+
+tr:hover {
+    background-color: #294781;
+}
+
+table a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+
+/* =========================
+   11. 本命調查表單
+   ========================= */
+
+form {
+    margin-top: 25px;
+}
+
+form p {
+    background-color: #1d3260;
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin: 10px 0;
+    transition: 0.3s;
+}
+
+form p:hover {
+    background-color: #304f98;
+}
+
+form label {
+    display: block;
+    cursor: pointer;
+}
+
+input[type="radio"] {
+    accent-color: #6f98ff;
+    margin-right: 10px;
+}
+
+/* 關閉成員介紹後的返回位置 */
+
+.member-grid article {
+    scroll-margin-top: 30px;
+}
+
+/* =========================
+   12. 網頁頁尾
+   ========================= */
+
+footer {
+    text-align: center;
+    background-color: #080f29;
+    padding: 35px 20px;
+    border-top: 1px solid #314b83;
+    color: #9bb3e5;
+}
+
+footer h3 {
+    color: #d1dfff;
+}
+
+footer p {
+    margin: 5px;
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+
+/* 尊重使用者減少動畫的系統設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+/* 推坑理由與留言板 */
+#why, #guestbook { scroll-margin-top: 25px; }
+.reasons li { padding: 10px 0; }
+.fan-story { border: 1px dashed #719aff; border-radius: 14px; padding: 18px; background: #101e40; }
+caption { color: #bacdf5; padding: 8px; text-align: left; }
+#guestbook form { display: grid; gap: 12px; }
+#guestbook input[type="text"], #guestbook input[type="email"], #guestbook select, #guestbook textarea {
+    width: 100%; padding: 12px; border: 1px solid #658cff; border-radius: 10px;
+    background: #0d1935; color: #e5edff; font: inherit;
+}
+#guestbook fieldset { border: 1px dashed #658cff; border-radius: 12px; padding: 15px; }
+#guestbook fieldset label { display: inline-block; margin-right: 14px; }
+#guestbook .form-note, #guestbook .form-actions { background: transparent; padding: 0; }
+#guestbook .form-note { font-size: 13px; color: #bacdf5; }
+.member-grid img { flex-shrink: 0; }
